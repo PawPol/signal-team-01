@@ -1,14 +1,14 @@
 {
-  "name": "signal-monitor-starter",
+  "name": "squishy-tracker",
   "version": "1.0.0",
-  "description": "A student research app for detecting changes in signals and learning which alert settings are useful.",
+  "description": "A student app that tracks the price and search hype of a Spider-Man mystery squishy.",
   "private": true,
   "type": "module",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node --watch server.mjs",
     "dev": "node --watch server.mjs",
     "test": "node --test test/*.test.mjs"
   },

@@ -1,18 +1,18 @@
 // This is one student's feature. Edit this file on your personal branch.
 import {rank} from '../bandit.mjs';
 
-// Monday: adapt this title and question for a researcher starting a study.
+// Monday: adapt this title and question for someone who watches the squishy.
 // Both are visible in the app's workshop section. Ask your partner what they mean.
-export const title = 'My alert suggestion';
-export const question = 'Which alert setting would you like to start with?';
+export const title = 'My squishy alert';
+export const question = 'How should the tracker tell you when something changes?';
 
 // Tuesday: the activity log under Room activity shows these messages
 // with your alias and the time. Keep every message generic: never name the option a user picked.
 // You can add one more, such as suggest: (Suggest for me) or clear: (saving No starting preference),
 // and test it.
 export const activity = {
-  save: 'Saved a starting choice on a workshop alert card.',
-  rate: 'Rated a suggestion on a workshop alert card.',
+  save: 'Saved a starting choice on a squishy alert card.',
+  rate: 'Rated a suggestion on a squishy alert card.',
 };
 
 export function eligibleOptions(options) {

@@ -39,8 +39,8 @@ export function studentView(state) {
 }
 
 const defaultActivity = {
-  save: 'Saved a starting choice on a workshop alert card.',
-  rate: 'Rated a suggestion on a workshop alert card.',
+  save: 'Saved a starting choice on a squishy alert card.',
+  rate: 'Rated a suggestion on a squishy alert card.',
 };
 
 // Each feature file names the generic activity log messages for its own card.
@@ -95,5 +95,7 @@ export function applyStudent(state, action, input = {}) {
   }
   state.student ??= {cards: {}};
   state.student.cards[featureId] = project;
+  // The card you saved last sets your alert style on the tracker (src/alert-style.mjs).
+  if (action === 'student.save') state.student.lastSaved = featureId;
   return activity ? {activity} : {};
 }

@@ -5,12 +5,13 @@ if (root) mountWorkshop(root);
 
 function mountWorkshop(root) {
   root.innerHTML = `
-    <details class="panel student-build">
-      <summary><strong>Student workshop</strong> · My signal projects</summary>
-      <p>Choose the feature you own. Each card starts with a suggestion. Build its save action on Tuesday and connect ratings on Wednesday.</p>
+    <details class="panel student-build" open>
+      <summary><strong>Student workshop</strong> · My squishy alert cards</summary>
+      <p>Pick the card you own. The alert style you save here changes what <em>your</em> tracker points out. You make <strong>Save my choice</strong> work on Tuesday and make the ratings count on Wednesday.</p>
       <label for="student-project">My feature</label>
       <select id="student-project"></select>
       <h3 id="student-title"></h3>
+      <p class="student-file">Card file: <code id="student-file"></code></p>
       <label for="student-choice" id="student-question"></label>
       <select id="student-choice"></select>
       <button type="button" id="student-save">Save my choice</button>
@@ -46,6 +47,7 @@ function mountWorkshop(root) {
     const changedCard = current?.id !== card.id;
     current = card;
     root.querySelector('#student-title').textContent = card.title;
+    root.querySelector('#student-file').textContent = 'src/features/' + card.id + '.mjs';
     root.querySelector('#student-question').textContent = card.question;
     const optionsKey = JSON.stringify(card.options);
     if (optionsKey !== lastChoices || changedCard) {
@@ -88,11 +90,25 @@ function mountWorkshop(root) {
     }
   }
 
-  picker.addEventListener('change', renderCard);
+  // Remember which card you own, so a reload opens your card again.
+  const pickedKey = 'workshop-card';
+  function rememberedCard() {
+    try { return localStorage.getItem(pickedKey); } catch { return null; }
+  }
+  picker.addEventListener('change', () => {
+    try { localStorage.setItem(pickedKey, picker.value); } catch { /* private mode: just don't remember */ }
+    renderCard();
+  });
+  // The choice you save last also sets your alert style: the marks on the tracker follow it.
   root.querySelector('#student-save').addEventListener('click', () =>
-    run('student.save', {choice: field.value}, 'Starting choice saved.'));
-  root.querySelector('#student-suggest').addEventListener('click', () =>
-    run('student.suggest', {}, 'A suggestion is ready.'));
+    run('student.save', {choice: field.value}, field.value
+      ? 'Starting choice saved. The tracker now uses this alert style.'
+      : 'Starting choice cleared. The tracker is back to Balanced.'));
+  root.querySelector('#student-suggest').addEventListener('click', async () => {
+    await run('student.suggest', {}, 'A suggestion is ready. Click Save my choice to use it on the tracker.');
+    // Put the suggested style in the list, ready to save.
+    if (current?.offer && current.options.some(option => option.id === current.offer.id)) field.value = current.offer.id;
+  });
   for (const [id, reward] of [['student-up', 1], ['student-down', -1]]) {
     root.querySelector('#' + id).addEventListener('click', () => {
       if (current?.offer) run('student.rate', {decisionId: current.offer.decisionId, reward}, 'Rating saved. Ask for another suggestion to see what this card learned.');
@@ -106,10 +122,10 @@ function mountWorkshop(root) {
     field.replaceChildren();
     status.textContent = '';
     root.querySelector('#student-title').textContent = '';
+    root.querySelector('#student-file').textContent = '';
     root.querySelector('#student-question').textContent = '';
     root.querySelector('#student-result').textContent = '';
     root.querySelector('#student-votes').hidden = true;
-    root.querySelector('details').open = false;
   }
 
   window.addEventListener('classroom:view', event => {
@@ -123,7 +139,7 @@ function mountWorkshop(root) {
     const previousMenu = cards.map(card => [card.id, card.title]);
     cards = view.student.cards;
     if (JSON.stringify(menu) !== JSON.stringify(previousMenu)) {
-      const previousId = picker.value;
+      const previousId = picker.value || rememberedCard();
       picker.replaceChildren(...menu.map(([id, title]) => new Option(title, id)));
       picker.value = cards.some(card => card.id === previousId) ? previousId : cards[0].id;
     }
