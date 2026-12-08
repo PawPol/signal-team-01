@@ -1,0 +1,303 @@
+/* Skins: the looks you can pick at the top of the page (public/skin.js).
+   Looks only: colors, fonts, a web pattern and a bit of motion. Labels, buttons and the two
+   cards' own files (price-card.*, hype-card.*) are not touched, and their styles load after this file.
+   "Classic" turns all of this off and shows the plain look. */
+/* The look picker in the top bar (public/skin.js fills it). */
+.skin-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-left: auto; }
+.skin-label { margin-right: .15rem; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; opacity: .85; }
+.skin-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.25rem;
+  padding: .2rem .7rem .2rem .25rem;
+  border: 2px solid var(--skin-pick-edge, rgb(255 255 255 / .22));
+  border-radius: 999px;
+  background: var(--skin-pick-bg, rgb(0 0 0 / .25));
+  color: inherit;
+  font: 750 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.skin-choice:hover { border-color: var(--skin-pick-on, #fff); }
+.skin-choice[aria-pressed='true'] { border-color: var(--skin-pick-on, #fff); background: var(--skin-pick-bg-on, rgb(255 255 255 / .18)); }
+.skin-dot { width: 1.45rem; height: 1.45rem; border-radius: 50%; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); }
+@media (max-width: 44rem) {
+  .skin-name { display: none; }
+  .skin-choice { padding: .2rem; }
+}
+.sig-header-row { gap: .6rem 1rem; flex-wrap: wrap; padding-block: .35rem; }
+
+:root:not([data-skin="classic"]) {
+  /* Spidey (the first skin) */
+  --page: #0b1030;
+  --panel: #141a46;
+  --inset: #0f1438;
+  --edge: #2c3a8c;
+  --glow-a: rgb(255 47 75 / .38);
+  --glow-b: rgb(47 107 255 / .38);
+  --dots: rgb(255 255 255 / .07);
+  --web: white;
+  --bar-a: #c4102b;
+  --bar-b: #8f0d24;
+  --bar-c: #1c3fb8;
+  --outline: #05071a;
+  --pow: #ffd23f;
+  --pow-ink: #05071a;
+  --h1-ink: #fff;
+  --h1-shadow: #ff2f4b;
+  --soft-ink: #d7dcff;
+  --box: #161d52;
+  --box-a: #1b2470;
+  --box-b: #2a1050;
+  --box-shadow: #ff2f4b;
+  --btn-a: #ff5a70;
+  --btn-b: #ff2f4b;
+  --btn-c: #d81a38;
+  --btn-ink: #fff;
+  --btn-glow: rgb(255 47 75 / .75);
+  --card1-a: #3a1030;
+  --card1-top: #ff2f4b;
+  --card2-a: #10255e;
+  --card2-top: #2f6bff;
+  --card-b: #141245;
+  --ws-a: #1a1f55;
+  --ws-b: #261a52;
+  --h1-emoji: ' 🕷️';
+  --price-emoji: '💰 ';
+  --hype-emoji: '🔥 ';
+  --skin-bar: #c4102b;
+  --comic: "Bangers", "Impact", "Arial Black", system-ui, sans-serif;
+  --class-accent: var(--pow);
+  --class-on-accent: var(--pow-ink);
+  --class-focus: var(--pow);
+}
+:root:not([data-skin="classic"]) body {
+  background:
+    radial-gradient(circle at 12% 8%, var(--glow-a), transparent 34rem),
+    radial-gradient(circle at 92% 30%, var(--glow-b), transparent 36rem),
+    radial-gradient(var(--dots) 1.2px, transparent 1.4px) 0 0 / 14px 14px,
+    var(--page);
+  background-attachment: fixed;
+}
+:root:not([data-skin="classic"]) :focus-visible { outline-color: var(--pow); }
+/* A spider web in the top corner */
+:root:not([data-skin="classic"]) body::before {
+  content: '';
+  position: fixed;
+  top: -40px;
+  right: -40px;
+  z-index: 0;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  opacity: .22;
+  background: var(--web);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-width='1.3'%3E%3Cpath d='M200 0L0 200M200 0L40 200M200 0L100 200M200 0L160 200M200 0L0 40M200 0L0 100M200 0L0 160'/%3E%3Cpath d='M170 0Q175 25 200 30M135 0Q145 55 200 65M95 0Q110 90 200 105M55 0Q75 125 200 145M15 0Q40 160 200 185'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-width='1.3'%3E%3Cpath d='M200 0L0 200M200 0L40 200M200 0L100 200M200 0L160 200M200 0L0 40M200 0L0 100M200 0L0 160'/%3E%3Cpath d='M170 0Q175 25 200 30M135 0Q145 55 200 65M95 0Q110 90 200 105M55 0Q75 125 200 145M15 0Q40 160 200 185'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root:not([data-skin="classic"]) .sig-header,
+:root:not([data-skin="classic"]) .sig-wrap { position: relative; z-index: 1; }
+:root:not([data-skin="classic"]) .sig-header { border-bottom: 3px solid var(--outline); background: linear-gradient(90deg, var(--bar-a), var(--bar-b) 55%, var(--bar-c)); color: #fff; }
+:root:not([data-skin="classic"]) .sig-brand { font-family: var(--comic); font-size: 1.55rem; font-weight: 400; letter-spacing: .06em; text-shadow: 2px 2px 0 var(--outline); }
+:root:not([data-skin="classic"]) .sig-mark { box-shadow: 0 0 0 3px var(--outline), 3px 3px 0 3px var(--outline); }
+:root:not([data-skin="classic"]) .sig-intro h1 {
+  max-width: 16ch;
+  font-family: var(--comic);
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: .02em;
+  color: var(--h1-ink);
+  text-shadow: 3px 3px 0 var(--h1-shadow), 6px 6px 0 var(--outline);
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+:root:not([data-skin="classic"]) .sig-intro h1::after { content: var(--h1-emoji) / ''; text-shadow: none; }
+:root:not([data-skin="classic"]) .sig-intro p { color: var(--soft-ink); }
+:root:not([data-skin="classic"]) .sig-intro strong { color: var(--pow); }
+
+/* Comic panels: thick outline and a hard drop shadow */
+:root:not([data-skin="classic"]) #classroom .class-entry,
+:root:not([data-skin="classic"]) #classroom .class-member,
+:root:not([data-skin="classic"]) .sig-panel {
+  border: 3px solid var(--outline);
+  box-shadow: 7px 7px 0 var(--outline);
+}
+:root:not([data-skin="classic"]) #classroom .class-entry,
+:root:not([data-skin="classic"]) #classroom .class-member { background: var(--box); }
+:root:not([data-skin="classic"]) #classroom button.class-primary {
+  border: 3px solid var(--outline);
+  border-radius: 999px;
+  background: var(--pow);
+  color: var(--pow-ink);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--outline);
+}
+:root:not([data-skin="classic"]) .squishy {
+  background:
+    radial-gradient(var(--dots) 1px, transparent 1.3px) 0 0 / 10px 10px,
+    linear-gradient(135deg, var(--box-a), var(--box-b));
+  border-color: var(--outline);
+  box-shadow: 8px 8px 0 var(--box-shadow), 8px 8px 0 3px var(--outline);
+}
+:root:not([data-skin="classic"]) .squishy h2,
+:root:not([data-skin="classic"]) #student-feature summary { font-family: var(--comic); font-weight: 400; letter-spacing: .04em; }
+:root:not([data-skin="classic"]) .squishy h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); color: var(--h1-ink); text-shadow: 3px 3px 0 var(--outline); }
+:root:not([data-skin="classic"]) .squishy-who { color: var(--soft-ink); }
+
+/* The big button. Its glow only changes the shadow, so the button never moves under the mouse. */
+:root:not([data-skin="classic"]) .sig-panel #squishy-check {
+  padding: .85rem 2.1rem;
+  border: 3px solid var(--outline);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--btn-a), var(--btn-b) 55%, var(--btn-c));
+  color: var(--btn-ink);
+  font-family: var(--comic);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  text-shadow: 2px 2px 0 var(--outline);
+  box-shadow: 5px 5px 0 var(--outline);
+  animation: squishy-glow 2.4s ease-in-out infinite;
+}
+:root:not([data-skin="classic"]) .sig-panel #squishy-check:hover:not(:disabled) {
+  border-color: var(--outline);
+  background: linear-gradient(180deg, var(--btn-a), var(--btn-a) 55%, var(--btn-b));
+  box-shadow: 5px 5px 0 var(--outline), 0 0 0 6px var(--pow);
+}
+:root:not([data-skin="classic"]) .sig-panel #squishy-check:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--outline); }
+:root:not([data-skin="classic"]) .sig-panel #squishy-check:disabled { animation: none; opacity: .75; }
+@keyframes squishy-glow { 50% { box-shadow: 5px 5px 0 var(--outline), 0 0 22px 4px var(--btn-glow); } }
+:root:not([data-skin="classic"]) #squishy-status { color: var(--pow); font-weight: 700; }
+
+/* The two cards: one color each */
+:root:not([data-skin="classic"]) .squishy-card {
+  border: 3px solid var(--outline);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--outline);
+  color: #fff;
+}
+:root:not([data-skin="classic"]) #price-card { background: linear-gradient(160deg, var(--card1-a), var(--card-b) 70%); border-top: 8px solid var(--card1-top); }
+:root:not([data-skin="classic"]) #hype-card { background: linear-gradient(160deg, var(--card2-a), var(--card-b) 70%); border-top: 8px solid var(--card2-top); }
+:root:not([data-skin="classic"]) .squishy-card h3 { color: #fff; font-size: 1.08rem; font-weight: 800; }
+:root:not([data-skin="classic"]) #price-card h3::before { content: var(--price-emoji) / ''; }
+:root:not([data-skin="classic"]) #hype-card h3::before { content: var(--hype-emoji) / ''; }
+:root:not([data-skin="classic"]) .squishy-soon {
+  border: 2px dashed var(--pow);
+  color: var(--pow);
+  background: rgb(255 255 255 / .05);
+  animation: squishy-wiggle 3.2s ease-in-out infinite;
+}
+@keyframes squishy-wiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-3deg); }
+  90% { transform: rotate(3deg); }
+  95% { transform: rotate(-2deg); }
+}
+:root:not([data-skin="classic"]) .squishy-small,
+:root:not([data-skin="classic"]) .squishy-style { color: var(--soft-ink); }
+:root:not([data-skin="classic"]) .squishy-style strong { color: var(--pow); }
+:root:not([data-skin="classic"]) .squishy-tag { color: var(--pow-ink); background: var(--pow); font-weight: 800; }
+:root:not([data-skin="classic"]) .squishy-big { color: var(--pow); text-shadow: 3px 3px 0 var(--outline); }
+
+/* Student workshop */
+:root:not([data-skin="classic"]) #student-feature { background: linear-gradient(135deg, var(--ws-a), var(--ws-b)); }
+:root:not([data-skin="classic"]) #student-feature summary { color: var(--pow); font-size: 1.45rem; }
+:root:not([data-skin="classic"]) .sig-panel button,
+:root:not([data-skin="classic"]) .sig-panel select { border-radius: 999px; }
+:root:not([data-skin="classic"]) .sig-panel #student-suggest {
+  border: 3px solid var(--outline);
+  background: var(--pow);
+  color: var(--pow-ink);
+  box-shadow: 3px 3px 0 var(--outline);
+}
+:root:not([data-skin="classic"]) .sig-panel #student-suggest:hover:not(:disabled) { border-color: var(--outline); background: var(--pow); filter: brightness(1.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-skin="classic"]) .sig-panel #squishy-check,
+:root:not([data-skin="classic"]) .squishy-soon { animation: none; }
+}
+@media (max-width: 36rem) {
+  :root:not([data-skin="classic"]) .sig-intro h1 { transform: none; }
+  :root:not([data-skin="classic"]) #classroom .class-entry,
+:root:not([data-skin="classic"]) #classroom .class-member,
+:root:not([data-skin="classic"]) .sig-panel { box-shadow: 4px 4px 0 var(--outline); }
+  :root:not([data-skin="classic"]) .squishy { box-shadow: 5px 5px 0 var(--box-shadow), 5px 5px 0 3px var(--outline); }
+  :root:not([data-skin="classic"]) body::before { width: 200px; height: 200px; }
+}
+
+/* Venom: black, white and purple */
+:root[data-skin='venom'] {
+  --page: #050409;
+  --glow-a: rgb(140 60 255 / .32);
+  --glow-b: rgb(255 255 255 / .10);
+  --web: #b48cff;
+  --bar-a: #0b0814;
+  --bar-b: #241245;
+  --bar-c: #4b1fa0;
+  --outline: #000;
+  --pow: #c9a6ff;
+  --pow-ink: #12061f;
+  --h1-shadow: #7a2cff;
+  --soft-ink: #dad3ee;
+  --box: #120f1c;
+  --box-a: #15111f;
+  --box-b: #261245;
+  --box-shadow: #7a2cff;
+  --btn-a: #ffffff;
+  --btn-b: #e6e1f2;
+  --btn-c: #b9aed6;
+  --btn-ink: #12061f;
+  --btn-glow: rgb(180 140 255 / .8);
+  --card1-a: #241245;
+  --card1-top: #f4f1ff;
+  --card2-a: #1b1030;
+  --card2-top: #8f4dff;
+  --card-b: #0d0a16;
+  --ws-a: #120f1c;
+  --ws-b: #1f1236;
+  --h1-emoji: ' 🖤';
+  --price-emoji: '💸 ';
+  --hype-emoji: '👀 ';
+  --skin-bar: #241245;
+}
+:root[data-skin='venom'] .sig-panel #squishy-check { text-shadow: none; }
+
+/* Miles: black and red with a neon glitch */
+:root[data-skin='miles'] {
+  --page: #07070b;
+  --glow-a: rgb(255 30 60 / .30);
+  --glow-b: rgb(0 240 255 / .22);
+  --dots: rgb(0 240 255 / .09);
+  --web: #00f0ff;
+  --bar-a: #0b0b10;
+  --bar-b: #2a050c;
+  --bar-c: #d0001b;
+  --outline: #000;
+  --pow: #00f0ff;
+  --pow-ink: #02141a;
+  --h1-shadow: #ff1e3c;
+  --soft-ink: #e3e6f2;
+  --box: #121218;
+  --box-a: #15151d;
+  --box-b: #2b0610;
+  --box-shadow: #00f0ff;
+  --btn-a: #ff4560;
+  --btn-b: #e3001b;
+  --btn-c: #a80014;
+  --btn-glow: rgb(0 240 255 / .7);
+  --card1-a: #2d0710;
+  --card1-top: #ff1e3c;
+  --card2-a: #062a33;
+  --card2-top: #00f0ff;
+  --card-b: #0c0c12;
+  --ws-a: #121218;
+  --ws-b: #2b0610;
+  --h1-emoji: ' ⚡';
+  --price-emoji: '🪙 ';
+  --hype-emoji: '📈 ';
+  --skin-bar: #d0001b;
+}
+:root[data-skin='miles'] .sig-intro h1 { text-shadow: -3px 0 0 #00f0ff, 3px 3px 0 var(--h1-shadow), 6px 6px 0 var(--outline); }
+
+:root[data-skin='classic'] { --skin-bar: #111326; }
