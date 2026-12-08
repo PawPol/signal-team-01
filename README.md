@@ -17,7 +17,7 @@ npm test
 npm start
 ```
 
-`npm test` reports **26 passing tests and 0 failures**. Open the address printed by `npm start`, normally `http://127.0.0.1:3000`. If port 3000 is busy, stop the earlier server with **Ctrl+C** or run `PORT=3001 npm start`. The local server keeps accounts in `.classroom/data.sqlite`, which it creates by itself.
+`npm test` reports **26 passing tests and 0 failures**. Open the address printed by `npm start`, normally `http://127.0.0.1:3000`. `npm start` restarts the server by itself when a file changes, so you don't need to stop it after Claude edits your code (just reload the page). If port 3000 is busy, stop the earlier server with **Ctrl+C** or run `PORT=3001 npm start`. The local server keeps accounts in `.classroom/data.sqlite`, which it creates by itself.
 
 ## Live numbers and practice numbers
 
@@ -33,7 +33,7 @@ Your instructor hosts the team's live link (Vercel with a Neon database). Open i
 
 1. In the first window, select **Create account**, use a made-up alias and a classroom-only password, and leave the room code empty to create a room. Copy the room code and share it only with your partner.
 2. In the second window, create **a separate** account with the same room code.
-3. In the first window, open **Room options**, change the room choice and click **Save room choice**. The second window shows the new value without refreshing. **Room activity** lists who did what and when.
+3. In the first window, under **Room options**, pick the team's alert style (Tell me fast, Balanced or Only big changes) and click **Save room choice**. The second window shows the new value without refreshing. **Room activity** right under it lists who did what and when.
 4. Each person's own tracker and workshop card stay private. Room members see only the shared choice and the activity list.
 
 **Try private demo** keeps everything in this browser tab and is fine for a quick look.
@@ -47,6 +47,8 @@ Each teammate owns one workshop card: `first-choice`, `early-alert` or `quiet-sh
 | File | What it does |
 | --- | --- |
 | `public/index.html`, `public/track.mjs`, `public/track.css` | The page, the tracker box and its look. |
+| `public/price-card.mjs`, `public/price-card.css` | How the "Price of one ball" card looks (the price teammate builds it). |
+| `public/hype-card.mjs`, `public/hype-card.css` | How the "How much people search for it" card looks (the hype teammate builds it). |
 | `src/squishy.mjs` | What "Check the squishy" does on the server: it runs every card's lookup. |
 | `src/squishy-price.mjs`, `src/squishy-hype.mjs` | Each card's own lookup (coming soon: each teammate builds one). |
 | `src/firecrawl.mjs` | The shared Firecrawl helper: key, practice numbers, 15-minute memory, hourly limit. |
