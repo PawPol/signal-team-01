@@ -47,7 +47,8 @@ Each teammate owns one workshop card: `first-choice`, `early-alert` or `quiet-sh
 | File | What it does |
 | --- | --- |
 | `public/index.html`, `public/track.mjs`, `public/track.css` | The page, the tracker box and its look. |
-| `src/squishy.mjs` | What "Check the squishy" does on the server: it runs every lookup listed there. |
+| `src/squishy.mjs` | What "Check the squishy" does on the server: it runs every card's lookup. |
+| `src/squishy-price.mjs`, `src/squishy-hype.mjs` | Each card's own lookup (coming soon: each teammate builds one). |
 | `src/firecrawl.mjs` | The shared Firecrawl helper: key, practice numbers, 15-minute memory, hourly limit. |
 | `src/change-detector.mjs` | Finds big jumps in a list of numbers (for the search chart). |
 | `src/features/`, `public/student-feature.mjs`, `src/bandit.mjs` | The Student workshop cards and their learning. |

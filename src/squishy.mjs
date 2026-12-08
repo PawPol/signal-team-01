@@ -2,12 +2,16 @@
 // lookup listed below, saves the answers in this learner's account and shows them in the
 // Spider-Man squishy tracker box.
 import { LIMIT_CODE } from './firecrawl.mjs';
+import { getSquishyPrice } from './squishy-price.mjs';
+import { getSquishyHype } from './squishy-hype.mjs';
 
-// Each teammate adds ONE lookup here, named after their card, for example:
-//   price: getSquishyPrice,  → the "Price of one ball" card (coming soon)
-//   hype: getSquishyHype,    → the "How much people search for it" card (coming soon)
-// A lookup is an async function made with createFirecrawlLookup from src/firecrawl.mjs.
-let lookups = {};
+// One lookup per card. Each teammate builds theirs in its own file:
+//   price → src/squishy-price.mjs → the "Price of one ball" card
+//   hype  → src/squishy-hype.mjs  → the "How much people search for it" card
+// A lookup that is still null (coming soon) is skipped.
+let lookups = Object.fromEntries(
+  Object.entries({ price: getSquishyPrice, hype: getSquishyHype }).filter(([, fn]) => typeof fn === 'function'),
+);
 
 // Tests swap in fake lookups so they never use the internet. Returns the previous ones.
 export function setLookups(next) {

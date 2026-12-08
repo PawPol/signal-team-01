@@ -4,11 +4,11 @@ import { boot } from './classroom.mjs';
 const el = (id) => document.getElementById(id);
 
 // "Price of one ball" card: coming soon. The price teammate fills this in from `price`,
-// the answer of the server's "price" lookup (null until the first check finds one).
+// the answer of src/squishy-price.mjs (null until the first check finds one).
 function renderPrice(price) {}
 
 // "How much people search for it" card: coming soon. The hype teammate fills this in from
-// `hype`, the answer of the server's "hype" lookup (null until the first check finds one).
+// `hype`, the answer of src/squishy-hype.mjs (null until the first check finds one).
 function renderHype(hype) {}
 
 function render(v) {
