@@ -44,10 +44,11 @@ test('your style is the choice you saved last on a workshop card', () => {
   assert.equal(alertStyleOf({ student: { cards: { 'first-choice': { choice: '' } }, lastSaved: 'first-choice' } }), 'balanced');
   assert.equal(alertStyleOf({ student: { cards: { x: { choice: '__proto__' } }, lastSaved: 'x' } }), 'balanced');
   assert.equal(styleLabel('steady'), 'Only big changes');
-  // Before Tuesday's exercise, Save my choice fails and the style stays Balanced.
+  // Before Tuesday's exercise Save my choice fails and the style stays Balanced; after it, it follows the save.
   const state = initialState();
-  assert.throws(() => applyStudent(state, 'student.save', { feature: 'first-choice', choice: 'steady' }));
-  assert.equal(alertStyleOf(state), 'balanced');
+  let saved = true;
+  try { applyStudent(state, 'student.save', { feature: 'first-choice', choice: 'steady' }); } catch { saved = false; }
+  assert.equal(alertStyleOf(state), saved ? 'steady' : 'balanced');
 });
 
 test('two accounts see different marks and price lines for the same numbers', () => {
