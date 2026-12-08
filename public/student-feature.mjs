@@ -11,6 +11,7 @@ function mountWorkshop(root) {
       <label for="student-project">My feature</label>
       <select id="student-project"></select>
       <h3 id="student-title"></h3>
+      <p class="student-file">Card file: <code id="student-file"></code></p>
       <label for="student-choice" id="student-question"></label>
       <select id="student-choice"></select>
       <button type="button" id="student-save">Save my choice</button>
@@ -46,6 +47,7 @@ function mountWorkshop(root) {
     const changedCard = current?.id !== card.id;
     current = card;
     root.querySelector('#student-title').textContent = card.title;
+    root.querySelector('#student-file').textContent = 'src/features/' + card.id + '.mjs';
     root.querySelector('#student-question').textContent = card.question;
     const optionsKey = JSON.stringify(card.options);
     if (optionsKey !== lastChoices || changedCard) {
@@ -88,7 +90,15 @@ function mountWorkshop(root) {
     }
   }
 
-  picker.addEventListener('change', renderCard);
+  // Remember which card you own, so a reload opens your card again.
+  const pickedKey = 'workshop-card';
+  function rememberedCard() {
+    try { return localStorage.getItem(pickedKey); } catch { return null; }
+  }
+  picker.addEventListener('change', () => {
+    try { localStorage.setItem(pickedKey, picker.value); } catch { /* private mode: just don't remember */ }
+    renderCard();
+  });
   root.querySelector('#student-save').addEventListener('click', () =>
     run('student.save', {choice: field.value}, 'Starting choice saved.'));
   root.querySelector('#student-suggest').addEventListener('click', () =>
@@ -106,6 +116,7 @@ function mountWorkshop(root) {
     field.replaceChildren();
     status.textContent = '';
     root.querySelector('#student-title').textContent = '';
+    root.querySelector('#student-file').textContent = '';
     root.querySelector('#student-question').textContent = '';
     root.querySelector('#student-result').textContent = '';
     root.querySelector('#student-votes').hidden = true;
@@ -122,7 +133,7 @@ function mountWorkshop(root) {
     const previousMenu = cards.map(card => [card.id, card.title]);
     cards = view.student.cards;
     if (JSON.stringify(menu) !== JSON.stringify(previousMenu)) {
-      const previousId = picker.value;
+      const previousId = picker.value || rememberedCard();
       picker.replaceChildren(...menu.map(([id, title]) => new Option(title, id)));
       picker.value = cards.some(card => card.id === previousId) ? previousId : cards[0].id;
     }

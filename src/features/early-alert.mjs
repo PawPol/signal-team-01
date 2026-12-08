@@ -11,8 +11,8 @@ export const question = 'How fast do you want to hear when the price or the hype
 // You can add one more, such as suggest: (Suggest for me) or clear: (saving No starting preference),
 // and test it.
 export const activity = {
-  save: 'Saved a starting choice on a squishy alert card.',
-  rate: 'Rated a suggestion on a squishy alert card.',
+  save: 'Saved a starting choice on an early heads-up card.',
+  rate: 'Rated a suggestion on an early heads-up card.',
 };
 
 export function eligibleOptions(options) {

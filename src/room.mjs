@@ -1,2 +1,3 @@
-// This deliberately shared field contains only one classroom alert preference.
-export const roomOptions = ['Early warning', 'Balanced', 'Fewer interruptions'];
+// The one shared choice everyone in a room sees: the team's alert style for the squishy tracker.
+// Same names as the Student workshop's alert styles.
+export const roomOptions = ['Tell me fast', 'Balanced', 'Only big changes'];

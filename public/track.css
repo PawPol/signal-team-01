@@ -173,6 +173,7 @@ body {
 #student-feature summary { cursor: pointer; color: var(--lavender); font-size: 1.05rem; }
 #student-feature :is(p, select) { max-width: 65ch; }
 #student-feature p { color: var(--muted); }
+#student-feature .student-file { margin: -.2rem 0 .6rem; font-size: .9rem; }
 #student-feature select { margin: .3rem 0 .75rem; }
 #student-feature button { margin: .2rem .3rem .2rem 0; }
 #student-feature #student-status:empty { margin: 0; }

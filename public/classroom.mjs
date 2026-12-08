@@ -271,6 +271,11 @@ export function boot({ render }) {
     app.hidden = false;
     roomTools.hidden = demo;
     activity.hidden = demo;
+    if (newIdentity && !demo) {
+      // Open the room choice and the activity log right away, so a teammate's update shows by itself.
+      roomTools.open = true;
+      activity.open = true;
+    }
     copyRoomButton.hidden = demo;
     signoutButton.textContent = demo ? 'End demo' : 'Sign out';
     el('#class-session').textContent = demo

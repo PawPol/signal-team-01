@@ -11,8 +11,8 @@ export const question = 'How few alerts do you want about the squishy?';
 // You can add one more, such as suggest: (Suggest for me) or clear: (saving No starting preference),
 // and test it.
 export const activity = {
-  save: 'Saved a starting choice on a squishy alert card.',
-  rate: 'Rated a suggestion on a squishy alert card.',
+  save: 'Saved a starting choice on a calm mode card.',
+  rate: 'Rated a suggestion on a calm mode card.',
 };
 
 export function eligibleOptions(options) {
