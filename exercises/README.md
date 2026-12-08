@@ -1,6 +1,6 @@
 # Build your workshop feature
 
-Open **Student workshop** in your app. Each teammate picks one of these features. The three cards use different shortlists, keep separate histories and can coexist after your pull requests merge. Each card suggests an alert style for the squishy tracker (Balanced, Tell me fast, Only big changes). You own the card you choose.
+Open **Student workshop** in your app. Each teammate picks one of these features. The three cards use different shortlists, keep separate histories and can coexist after your pull requests merge. Each card suggests an alert style for the squishy tracker (Balanced, Tell me fast, Only big changes). The style you save last changes the jump marks and the price line on your own tracker. You own the card you choose.
 
 | Feature ID | Starting card | The file you change |
 | --- | --- | --- |

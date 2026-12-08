@@ -157,6 +157,9 @@ body {
 }
 .squishy-big { font-size: 3rem; font-weight: 700; color: var(--mint); line-height: 1.1; }
 .squishy-small { color: var(--muted); font-size: .95rem; }
+/* "Your alert style: …" under each card (the style you saved last in the Student workshop). */
+.squishy-style { color: var(--muted); font-size: .9rem; }
+.squishy-style strong { color: var(--lavender); }
 .squishy-tag {
   margin-left: .4rem;
   padding: .1rem .5rem;

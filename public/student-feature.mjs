@@ -7,7 +7,7 @@ function mountWorkshop(root) {
   root.innerHTML = `
     <details class="panel student-build" open>
       <summary><strong>Student workshop</strong> · My squishy alert cards</summary>
-      <p>Pick the card you own. Each card can already suggest an alert style. You make <strong>Save my choice</strong> work on Tuesday and make the ratings count on Wednesday.</p>
+      <p>Pick the card you own. The alert style you save here changes what <em>your</em> tracker points out. You make <strong>Save my choice</strong> work on Tuesday and make the ratings count on Wednesday.</p>
       <label for="student-project">My feature</label>
       <select id="student-project"></select>
       <h3 id="student-title"></h3>
@@ -99,10 +99,16 @@ function mountWorkshop(root) {
     try { localStorage.setItem(pickedKey, picker.value); } catch { /* private mode: just don't remember */ }
     renderCard();
   });
+  // The choice you save last also sets your alert style: the marks on the tracker follow it.
   root.querySelector('#student-save').addEventListener('click', () =>
-    run('student.save', {choice: field.value}, 'Starting choice saved.'));
-  root.querySelector('#student-suggest').addEventListener('click', () =>
-    run('student.suggest', {}, 'A suggestion is ready.'));
+    run('student.save', {choice: field.value}, field.value
+      ? 'Starting choice saved. The tracker now uses this alert style.'
+      : 'Starting choice cleared. The tracker is back to Balanced.'));
+  root.querySelector('#student-suggest').addEventListener('click', async () => {
+    await run('student.suggest', {}, 'A suggestion is ready. Click Save my choice to use it on the tracker.');
+    // Put the suggested style in the list, ready to save.
+    if (current?.offer && current.options.some(option => option.id === current.offer.id)) field.value = current.offer.id;
+  });
   for (const [id, reward] of [['student-up', 1], ['student-down', -1]]) {
     root.querySelector('#' + id).addEventListener('click', () => {
       if (current?.offer) run('student.rate', {decisionId: current.offer.decisionId, reward}, 'Rating saved. Ask for another suggestion to see what this card learned.');
