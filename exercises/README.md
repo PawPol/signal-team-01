@@ -1,16 +1,16 @@
 # Build your workshop feature
 
-Open **Student workshop** in your app. Each teammate picks one of these features. The three cards use different shortlists, keep separate histories and can coexist after your pull requests merge. The app’s main recommendation is a working example you can demonstrate on day one. You own the card you choose.
+Open **Student workshop** in your app. Each teammate picks one of these features. The three cards use different shortlists, keep separate histories and can coexist after your pull requests merge. Each card suggests an alert style for the squishy tracker (Balanced, Tell me fast, Only big changes). You own the card you choose.
 
 | Feature ID | Starting card | The file you change |
 | --- | --- | --- |
-| `first-choice` | My alert suggestion | `src/features/first-choice.mjs` |
-| `early-alert` | My early warning | `src/features/early-alert.mjs` |
-| `quiet-shift` | My quiet shift | `src/features/quiet-shift.mjs` |
+| `first-choice` | My squishy alert | `src/features/first-choice.mjs` |
+| `early-alert` | My early heads-up | `src/features/early-alert.mjs` |
+| `quiet-shift` | My calm mode | `src/features/quiet-shift.mjs` |
 
 ## Monday · Make one change for your user
 
-1. On a personal branch, open your feature file. Give its title or question words your user would recognize. If you own early warning, have a researcher compare Quick with Balanced. If you own quiet shift, compare Balanced with Steady. Keep the same readings for these checks.
+1. On a personal branch, open your feature file. Its title and question already talk about the squishy; make them fit your user even better. The early heads-up card compares Tell me fast with Balanced. The calm mode card compares Balanced with Only big changes.
 2. Open your app, choose **Student workshop**, select your feature and click **Suggest for me**. Explain who can use this result and give an example.
 3. Run `node exercises/check.mjs 1 FEATURE`, replacing `FEATURE` with your ID (such as `first-choice`). Ask a partner to review your diff and run your branch locally. Save the PR link and the test result.
 
