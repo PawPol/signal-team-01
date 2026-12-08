@@ -4,11 +4,16 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createService } from '../src/service.mjs';
+import { setLookups } from '../src/squishy.mjs';
 
 const password = 'fictional-classroom-pass';
-const testInput = question => ({ question, goal:'early', metric:'slope', direction:'either', width:6, threshold:1 });
-const testAction = 'brief';
-const readExample = view => view.question;
+// A private action: one "Check the squishy" click with a fake lookup, so no test uses the internet.
+// The server ignores the browser's input for this action; it only makes each request different.
+let fakeAnswer = '';
+setLookups({ test: async () => ({ label: fakeAnswer }) });
+const testInput = text => { fakeAnswer = text; return { text }; };
+const testAction = 'squishyCheck';
+const readExample = view => view.squishy.answers.test?.label;
 
 function request(service, body, cookie = '', extraHeaders = {}) {
   return service.handle({ method: body ? 'POST' : 'GET', body, headers: {

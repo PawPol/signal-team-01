@@ -1,18 +1,18 @@
 // This is one student's feature. Edit this file on your personal branch.
 import {rank} from '../bandit.mjs';
 
-// Monday: adapt this title and question for a researcher avoiding interruptions.
+// Monday: adapt this title and question for someone who only wants to hear about big changes.
 // Both are visible in the app's workshop section. Ask your partner what they mean.
-export const title = 'My quiet shift';
-export const question = 'Which quieter alert setting would you like to try?';
+export const title = 'My calm mode';
+export const question = 'How few alerts do you want about the squishy?';
 
 // Tuesday: the activity log under Room activity shows these messages
 // with your alias and the time. Keep every message generic: never name the option a user picked.
 // You can add one more, such as suggest: (Suggest for me) or clear: (saving No starting preference),
 // and test it.
 export const activity = {
-  save: 'Saved a starting choice on a workshop alert card.',
-  rate: 'Rated a suggestion on a workshop alert card.',
+  save: 'Saved a starting choice on a squishy alert card.',
+  rate: 'Rated a suggestion on a squishy alert card.',
 };
 
 export function eligibleOptions(options) {

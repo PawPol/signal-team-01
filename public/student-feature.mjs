@@ -5,9 +5,9 @@ if (root) mountWorkshop(root);
 
 function mountWorkshop(root) {
   root.innerHTML = `
-    <details class="panel student-build">
-      <summary><strong>Student workshop</strong> · My signal projects</summary>
-      <p>Choose the feature you own. Each card starts with a suggestion. Build its save action on Tuesday and connect ratings on Wednesday.</p>
+    <details class="panel student-build" open>
+      <summary><strong>Student workshop</strong> · My squishy alert cards</summary>
+      <p>Pick the card you own. Each card can already suggest an alert style. You make <strong>Save my choice</strong> work on Tuesday and make the ratings count on Wednesday.</p>
       <label for="student-project">My feature</label>
       <select id="student-project"></select>
       <h3 id="student-title"></h3>
@@ -109,7 +109,6 @@ function mountWorkshop(root) {
     root.querySelector('#student-question').textContent = '';
     root.querySelector('#student-result').textContent = '';
     root.querySelector('#student-votes').hidden = true;
-    root.querySelector('details').open = false;
   }
 
   window.addEventListener('classroom:view', event => {
