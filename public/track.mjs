@@ -1,15 +1,10 @@
 // The Spider-Man squishy tracker box. The browser only asks; the server does every lookup.
 import { boot } from './classroom.mjs';
+// Each card has its own file, so the two teammates never edit the same file.
+import { renderPrice } from './price-card.mjs';
+import { renderHype } from './hype-card.mjs';
 
 const el = (id) => document.getElementById(id);
-
-// "Price of one ball" card: coming soon. The price teammate fills this in from `price`,
-// the answer of src/squishy-price.mjs (null until the first check finds one).
-function renderPrice(price) {}
-
-// "How much people search for it" card: coming soon. The hype teammate fills this in from
-// `hype`, the answer of src/squishy-hype.mjs (null until the first check finds one).
-function renderHype(hype) {}
 
 function render(v) {
   const answers = v?.squishy?.answers ?? {};
