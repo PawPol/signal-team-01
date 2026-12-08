@@ -4,6 +4,7 @@
 import { LIMIT_CODE } from './firecrawl.mjs';
 import { getSquishyPrice } from './squishy-price.mjs';
 import { getSquishyHype } from './squishy-hype.mjs';
+import { alertStyleOf, styleLabel, findJumps, priceNote } from './alert-style.mjs';
 
 // One lookup per card. Each teammate builds theirs in its own file:
 //   price → src/squishy-price.mjs → the "Price of one ball" card
@@ -55,6 +56,8 @@ export function applyCheck(state, input = {}) {
   box.answers ??= {};
   const answers = input.answers ?? {};
   for (const [name, answer] of Object.entries(answers)) box.answers[name] = answer;
+  // Remember this account's first price, so the price card can say what changed since then.
+  if (!Number.isFinite(box.firstPrice) && Number.isFinite(answers.price?.price)) box.firstPrice = answers.price.price;
   const notes = (input.failed ?? []).map((name) => "Couldn't get " + (cardNames[name] ?? name) + ' this time.');
   if (!Object.keys(answers).length && !notes.length) notes.push(NOTHING_YET);
   box.note = notes.join(' ');
@@ -62,12 +65,24 @@ export function applyCheck(state, input = {}) {
   return { activity: 'Checked the squishy' };
 }
 
-// What the browser gets to show in the tracker box.
+// What the browser gets to show in the tracker box. Each card's answer also gets this
+// account's alert style (see src/alert-style.mjs):
+//   hype.jumps  → the big jumps to mark on the chart, found with your style
+//   price.change → one line about the price since your first check, for your style
+//   .style      → the style's name, for the line "Your alert style: …"
 export function squishyView(state) {
   const box = state?.squishy ?? {};
+  const styleId = alertStyleOf(state);
+  const style = styleLabel(styleId);
+  const answers = { ...(box.answers ?? {}) };
+  if (answers.hype && typeof answers.hype === 'object')
+    answers.hype = { ...answers.hype, jumps: findJumps(answers.hype.days, styleId), style };
+  if (answers.price && typeof answers.price === 'object')
+    answers.price = { ...answers.price, change: priceNote(box.firstPrice, answers.price.price, styleId), style };
   return {
-    answers: box.answers ?? {},
+    answers,
     note: box.note ?? '',
     checkedAt: box.checkedAt ?? null,
+    style,
   };
 }

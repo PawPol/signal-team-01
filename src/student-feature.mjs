@@ -95,5 +95,7 @@ export function applyStudent(state, action, input = {}) {
   }
   state.student ??= {cards: {}};
   state.student.cards[featureId] = project;
+  // The card you saved last sets your alert style on the tracker (src/alert-style.mjs).
+  if (action === 'student.save') state.student.lastSaved = featureId;
   return activity ? {activity} : {};
 }

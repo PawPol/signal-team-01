@@ -15,7 +15,7 @@ test('with no lookups yet, a click shows a friendly coming-soon note', async () 
   const before = setLookups({});
   try {
     const state = initialState();
-    assert.deepEqual(view(state).squishy, { answers: {}, note: '', checkedAt: null });
+    assert.deepEqual(view(state).squishy, { answers: {}, note: '', checkedAt: null, style: 'Balanced' });
     assert.deepEqual(await click(state), { activity: 'Checked the squishy' });
     assert.equal(view(state).squishy.note, NOTHING_YET);
     assert.ok(Number.isFinite(view(state).squishy.checkedAt));
@@ -27,17 +27,20 @@ test('with no lookups yet, a click shows a friendly coming-soon note', async () 
 test('one click runs every lookup on the server and each answer replaces the last one', async () => {
   let n = 0;
   const before = setLookups({
-    price: async () => ({ amount: 10 + n, sample: false, cached: false }),
+    price: async () => ({ price: 10 + n, sample: false, cached: false }),
     hype: async () => ({ days: [n], sample: true, cached: true }),
   });
   try {
     const state = initialState();
     // Whatever the browser sends is ignored: the server does the lookups itself.
-    await click(state, { answers: { price: { amount: 0.01 } } });
+    await click(state, { answers: { price: { price: 0.01 } } });
     n = 1;
     await click(state);
     const box = view(JSON.parse(JSON.stringify(state))).squishy;
-    assert.deepEqual(box.answers, { price: { amount: 11, sample: false }, hype: { days: [1], sample: true } });
+    assert.deepEqual(box.answers, {
+      price: { price: 11, sample: false, change: 'Up $1.00 since your first check.', style: 'Balanced' },
+      hype: { days: [1], sample: true, jumps: [], style: 'Balanced' },
+    });
     assert.equal(box.note, '');
   } finally {
     setLookups(before);
@@ -54,7 +57,7 @@ test('if one lookup fails the other still shows, with a short note', async () =>
   try {
     const state = initialState();
     await click(state);
-    assert.deepEqual(view(state).squishy.answers, { hype: { days: [5], sample: false } });
+    assert.deepEqual(view(state).squishy.answers, { hype: { days: [5], sample: false, jumps: [], style: 'Balanced' } });
     assert.equal(view(state).squishy.note, "Couldn't get the price this time.");
   } finally {
     setLookups(before);
